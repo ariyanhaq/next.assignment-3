@@ -1,4 +1,4 @@
-# EventHive — Database Design & SQL Queries
+# EventHive - Database Design & SQL Queries
 
 EventHive is a PostgreSQL database design and reporting assignment for an event ticketing platform. Organizers create events with limited seating, attendees (and organizers booking someone else's event) purchase one or more tickets per booking, and cancelled bookings release their seats back while keeping the booking record in history.
 
@@ -28,10 +28,10 @@ Attendance is **M:N** between `users` and `events` (a user can attend many event
 
 All four reporting queries are in [`queries.sql`](./queries.sql) in order:
 
-1. **Query 1 — Booking history (`INNER JOIN`)**: Joins `bookings`, `users`, and `events` to return every booking (both `confirmed` and `cancelled`), sorted by `booking_id` ascending.
-2. **Query 2 — Events with no booking history (`NOT EXISTS`)**: Finds events that have never had any row in `bookings`. Events whose bookings were all cancelled still count as having booking history.
-3. **Query 3 — Available tech events (`WHERE`, `AND`, `ORDER BY`)**: Filters `tech` events with `available_seats > 0` starting on or after `2027-02-01 09:00:00+06`, sorted by start time and then `event_id`.
-4. **Query 4 — Ticket sales and revenue (`WHERE`, `GROUP BY`, `HAVING`, `COUNT`, `SUM`)**: Filters out cancelled bookings before grouping by `e.id, e.title` (keeping events with the same title separate), keeps events with `COUNT(b.id) > 2`, and sorts by highest `revenue` then smaller `event_id`.
+1. **Query 1 - Booking history (`INNER JOIN`)**: Joins `bookings`, `users`, and `events` to return every booking (both `confirmed` and `cancelled`), sorted by `booking_id` ascending.
+2. **Query 2 - Events with no booking history (`NOT EXISTS`)**: Finds events that have never had any row in `bookings`. Events whose bookings were all cancelled still count as having booking history.
+3. **Query 3 - Available tech events (`WHERE`, `AND`, `ORDER BY`)**: Filters `tech` events with `available_seats > 0` starting on or after `2027-02-01 09:00:00+06`, sorted by start time and then `event_id`.
+4. **Query 4 - Ticket sales and revenue (`WHERE`, `GROUP BY`, `HAVING`, `COUNT`, `SUM`)**: Filters out cancelled bookings before grouping by `e.id, e.title` (keeping events with the same title separate), keeps events with `COUNT(b.id) > 2`, and sorts by highest `revenue` then smaller `event_id`.
 
 ## Viva
 
